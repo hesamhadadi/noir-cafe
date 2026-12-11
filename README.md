@@ -89,3 +89,25 @@ src/
 npm run build && npm start
 ```
 
+
+## Lightweight hero fallback
+
+On initial mount, the hero skips loading Three.js and creating its WebGL scene
+when the viewport is at most 767px wide or `prefers-reduced-motion: reduce` is
+set. Its existing CSS radial gradient and HTML copy remain visible. This is a
+viewport/preference heuristic, not a hardware performance benchmark. The choice
+is made at mount time; reload after changing viewport or motion preferences.
+
+Run the isolated setup regression checks with:
+
+```sh
+node --test tests/hero-fallback.cjs
+npm run type-check
+```
+
+Manual comparison: reload at 390px and 1440px, then reload at 1440px with reduced
+motion enabled. The hero should show its gradient without particles in the first
+and third cases, and its animated scene in the second. The automated checks
+cover the setup guard, not rendered screenshots or frame-rate measurements.
+Product and journey canvases are separate and may still load Three.js; this
+change does not disable all site animation or handle unsupported WebGL on desktop.

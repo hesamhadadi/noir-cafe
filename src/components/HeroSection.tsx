@@ -6,6 +6,9 @@ export default function HeroSection() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    // Keep the existing CSS gradient on small screens or reduced-motion devices.
+    // Decide before importing Three.js or allocating a WebGL context.
+    if (window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches) return;
     const cv = canvasRef.current;
     if (!cv) return;
 
@@ -91,7 +94,7 @@ export default function HeroSection() {
 
   return (
     <section style={{ height:"100vh", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", position:"relative", overflow:"hidden", background:"radial-gradient(ellipse 80% 60% at 50% 40%, #180e26 0%, var(--ink) 70%)" }}>
-      <canvas ref={canvasRef} style={{ position:"absolute", inset:0, width:"100%", height:"100%" }} />
+      <canvas aria-hidden="true" ref={canvasRef} style={{ position:"absolute", inset:0, width:"100%", height:"100%" }} />
       <div style={{ position:"relative", zIndex:2, textAlign:"center", padding:"0 5vw" }}>
         <p style={{ opacity:0, animation:"fadeUp 0.9s 0.3s ease forwards", fontSize:"0.6rem", letterSpacing:"0.55em", textTransform:"uppercase", color:"var(--gold)", marginBottom:"1.4rem" }}>
           The Art of Coffee
